@@ -2,6 +2,7 @@
 // ejecuta el bucle principal (requestAnimationFrame + delta time) y contiene el
 // MinigameRunner, la máquina de estados común de todos los minijuegos:
 // intro -> countdown -> playing <-> paused -> ending -> done
+import { rpc } from '../net/api.js';
 import { Renderer } from './renderer.js';
 import { InputManager } from './inputManager.js';
 import { AudioManager } from './audioManager.js';
@@ -92,6 +93,7 @@ export class App {
     if (this.testMode) {
       window.DC = this;
       this.GAMES = GAMES;
+      this.rpc = rpc; // solo pruebas (?test): llamar al servidor igual que la interfaz
     }
   }
   get settings() {

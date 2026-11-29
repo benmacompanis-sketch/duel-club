@@ -181,6 +181,24 @@ try {
     const rr = await Promise.all([ca.page, cb.page].map((p) => p.evaluate(async () => { await window.DC.accounts.refreshAll(); return window.DC.accounts.slotAccount(0).rating; })));
     check(rr[0] < 1000 && rr[1] > 1000 && rr[0] - 1000 === -(rr[1] - 1000), 'Competitivo: el ELO cambió de forma simétrica (baja quien abandona)', JSON.stringify(rr));
   }
+  // ---- salas 2v2 online: una cuenta crea la sala y la otra entra con el código (en el servidor real)
+  step = 'sala 2v2 online';
+  const tok = () => window.DC.accounts.tokenOf(window.DC.accounts.slotUser(0));
+  const room = await ca.page.evaluate(async (tokSrc) => {
+    const tok = eval(tokSrc); const dk = 'e2e-dev-' + Math.random().toString(36).slice(2, 10);
+    const v = await window.DC.rpc('dc_room_create', { p_token: tok(), p_dev: dk, p_mode: 'friendly' });
+    return { code: v.code, id: v.id, dk };
+  }, tok.toString());
+  const joined = await cb.page.evaluate(async ([tokSrc, code]) => {
+    const tok = eval(tokSrc); const dk = 'e2e-dev-' + Math.random().toString(36).slice(2, 10);
+    const v = await window.DC.rpc('dc_room_join', { p_token: tok(), p_code: code, p_dev: dk });
+    return { n: v.devices.length, my: v.my_idx, id: v.id, dk };
+  }, [tok.toString(), room.code]);
+  check(joined.id === room.id && joined.n === 2 && joined.my === 1, `Sala 2v2 online: una cuenta crea la sala (${room.code}) y la otra entra con el código`, JSON.stringify(joined));
+  const left = [];
+  left.push(await cb.page.evaluate(async ([tokSrc, id, dk]) => { const tok = eval(tokSrc); try { await window.DC.rpc('dc_room_leave', { p_token: tok(), p_room: id, p_dev: dk }); return 'ok'; } catch (e) { return e.code || String(e); } }, [tok.toString(), room.id, joined.dk]));
+  left.push(await ca.page.evaluate(async ([tokSrc, id, dk]) => { const tok = eval(tokSrc); try { await window.DC.rpc('dc_room_leave', { p_token: tok(), p_room: id, p_dev: dk }); return 'ok'; } catch (e) { return e.code || String(e); } }, [tok.toString(), room.id, room.dk]));
+  check(left.every((x) => x === 'ok'), 'Sala 2v2 online: las dos compus salen y la sala se cierra', JSON.stringify(left));
   check(ca.errors.length === 0 && cb.errors.length === 0, 'Sin errores de JavaScript en las dos compus', [...ca.errors, ...cb.errors].join(' | '));
 
 } catch (e) {
