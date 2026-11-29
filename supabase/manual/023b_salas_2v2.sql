@@ -1,6 +1,6 @@
 -- DUEL CLUB · parte B de la migración 023 (salas 2v2 online).
 -- La parte A (tablas, ranking 2v2, historial, reportes) ya está instalada.
--- Pegar TODO este archivo en Supabase → SQL Editor → Run. Se puede correr más de una vez sin problema.
+-- YA INSTALADA en el servidor real (29/11/2026). Se deja como respaldo: se puede volver a correr sin problema.
 
 create or replace function public.dc_room_create(p_token text, p_dev text, p_mode text default 'friendly') returns jsonb
 language plpgsql security definer set search_path = public as $$

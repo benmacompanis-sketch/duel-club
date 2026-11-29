@@ -205,17 +205,12 @@ Todo lo nuevo está en español y en inglés. La versión en inglés carga sin e
 - **Fluidez en un celular real:** medida solo en simulación.
 
 ## 3. PENDIENTE
-- **Parte B de la migración 023 (salas 2v2 online) en el servidor real.**
-  - La parte A ya está instalada: tablas, ranking e historial 2v2, informe y confirmación de resultados.
-  - La parte B (crear, unirse, lugares, empezar, salir, buscar partida) necesita una aprobación de Supabase que no llega al celular.
-  - Mientras tanto, el 2v2 online muestra «2v2 online: casi listo» y abre el 2v2 en una compu, que funciona completo. No se rompe nada.
+- **Login con Google:** el código está listo; se activa en Supabase cuando quieras (Authentication → URL Configuration y Providers → Google).
 - **Snake:** no se hizo, a pedido.
 
 ## 4. REQUIERE INFRAESTRUCTURA O TU INTERVENCIÓN
-- **Instalar la parte B**, de una de estas dos formas:
-  - Abrir `supabase/manual/023b_salas_2v2.sql` en GitHub, copiarlo entero y pegarlo en Supabase → SQL Editor → Run. Se puede correr más de una vez sin problema.
-  - O pedírmelo desde claude.ai en una computadora, donde la aprobación sí aparece.
-- **Publicación:** el juego ya es público en https://duelclub.vercel.app (Vercel + Supabase). No depende de Claude.
+- **Salas 2v2 online:** instaladas en el servidor real (migración 023 completa, partes A y B). Ya no hace falta pegar `supabase/manual/023b_salas_2v2.sql`.
+- **Publicación:** el juego es público en https://duelclub.vercel.app (Vercel + Supabase). No depende de Claude.
   - Las partidas y el chat usan conexión directa entre navegadores. Si una red la bloquea, se usa Supabase Realtime.
   - Con mucha gente a la vez, conviene revisar el plan de Supabase: la consulta de estado de sala es ~1 por segundo por compu en partida.
 

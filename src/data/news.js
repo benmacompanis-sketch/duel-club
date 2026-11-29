@@ -4,6 +4,21 @@
 // Si un arreglo viene de un reporte de los jugadores, se puede citar su número: "(reporte #12)".
 export const NEWS = [
   {
+    id: '2026-11-29-v6-10',
+    date: '2026-11-29',
+    version: '6.10',
+    title: '¡2v2 online abierto!',
+    tag: 'v6.10',
+    color: '#25CFE6',
+    intro: 'Ya se pueden armar salas 2v2 entre compus distintas y buscar partida competitiva.',
+    blocks: [
+      { kind: 'nuevo', items: [
+        'Salas 2v2 online: creá una sala, pasá el código y armen los equipos desde varias compus (o mezclando jugadores de la misma compu y bots).',
+        'Búsqueda de partida 2v2 competitiva con ELO 2v2 propio.',
+      ] },
+    ],
+  },
+  {
     id: '2026-11-27-v6-9',
     date: '2026-11-27',
     version: '6.9',
